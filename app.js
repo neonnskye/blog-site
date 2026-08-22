@@ -208,6 +208,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  const navHome = document.getElementById("nav-home");
+  if (navHome) {
+    navHome.addEventListener("click", function () {
+      location.reload();
+    });
+  }
+
   const navProfile = document.getElementById("nav-profile");
   if (navProfile) {
     navProfile.addEventListener("click", function () {

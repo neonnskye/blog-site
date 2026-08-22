@@ -12,7 +12,7 @@
 <body class="bg-lavender-mist min-h-screen flex flex-col">
     <header class="flex justify-between text-deep-lilac py-4 px-8">
         <div class="font-playfair text-2xl font-bold">
-            <h1>yet another blog</h1>
+            <h1 id="nav-home" class="cursor-pointer">yet another blog</h1>
         </div>
         <div class="relative">
             <div class="font-pt-sans flex gap-4 text-md">
