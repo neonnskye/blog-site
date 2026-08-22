@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "browser-sync start --proxy http://localhost/blog-site --files \"**/*.php, **/*.css, **/*.js\""
   },
   "repository": {
     "type": "git",
@@ -17,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/neonnskye/blog-site/issues"
   },
-  "homepage": "https://github.com/neonnskye/blog-site#readme"
+  "homepage": "https://github.com/neonnskye/blog-site#readme",
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  }
 }
