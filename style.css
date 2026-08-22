@@ -19,6 +19,8 @@
     --font-playfair: "Playfair Display", serif;
     --font-pt-sans: "PT Sans", sans-serif;
     --color-deep-lilac: #774faf;
+    --color-thistle: #e0c7dd;
+    --color-lavender-mist: #efeaef;
     --color-lavender-veil: #eddcee;
   }
 }
@@ -195,6 +197,12 @@
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
+  }
+  .bg-lavender-mist {
+    background-color: var(--color-lavender-mist);
+  }
+  .bg-thistle {
+    background-color: var(--color-thistle);
   }
   .px-8 {
     padding-inline: calc(var(--spacing) * 8);
