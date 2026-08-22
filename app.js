@@ -24,6 +24,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    document.addEventListener('click', function (e) {
+        if (!authForm || authForm.style.display === 'none') return;
+        if (authForm.contains(e.target)) return;
+        if (e.target === navSignup || e.target === navLogin) return;
+        authForm.style.display = 'none';
+    });
+
     const signupBtn = document.getElementById('btn-signup');
     if (!signupBtn) return;
 
