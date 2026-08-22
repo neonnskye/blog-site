@@ -35,8 +35,6 @@ if ($image === '') {
 
 if (trim($content) === '') {
     $errors[] = 'content is required.';
-} elseif (strlen($content) > 2048) {
-    $errors[] = 'content must not exceed 2048 characters.';
 }
 
 if (!empty($errors)) {

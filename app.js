@@ -189,8 +189,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       if (content.trim() === "") {
         errors.push("content is required.");
-      } else if (content.length > 2048) {
-        errors.push("content must not exceed 2048 characters.");
       }
 
       if (errors.length) {
