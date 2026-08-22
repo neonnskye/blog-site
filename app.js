@@ -1,4 +1,29 @@
 document.addEventListener('DOMContentLoaded', function () {
+    const authForm = document.getElementById('auth-form');
+    const emailInput = authForm?.querySelector('input[name="email"]');
+    const signupFormBtn = document.getElementById('btn-signup');
+    const loginFormBtn = document.getElementById('btn-login');
+
+    const navSignup = document.getElementById('nav-signup');
+    if (navSignup && authForm) {
+        navSignup.addEventListener('click', function () {
+            authForm.style.display = 'flex';
+            if (emailInput) emailInput.style.display = '';
+            if (signupFormBtn) signupFormBtn.style.display = '';
+            if (loginFormBtn) loginFormBtn.style.display = 'none';
+        });
+    }
+
+    const navLogin = document.getElementById('nav-login');
+    if (navLogin && authForm) {
+        navLogin.addEventListener('click', function () {
+            authForm.style.display = 'flex';
+            if (emailInput) emailInput.style.display = 'none';
+            if (signupFormBtn) signupFormBtn.style.display = 'none';
+            if (loginFormBtn) loginFormBtn.style.display = '';
+        });
+    }
+
     const signupBtn = document.getElementById('btn-signup');
     if (!signupBtn) return;
 
