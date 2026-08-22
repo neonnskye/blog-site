@@ -34,6 +34,16 @@
             </form>
         </div>
     </header>
+    <main class="px-8">
+        <div class="relative">
+            <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 w-64 p-4">
+                <input type="text" name="title" placeholder="title" class="input-field" required>
+                <input type="text" name="banner-url" placeholder="banner image" class="input-field" required>
+                <textarea name="content" placeholder="write about anything..." class="input-field" rows="6" required></textarea>
+                <button id="btn-post" type="button" class="btn-primary">post</button>
+            </form>
+        </div>
+    </main>
     <script src="app.js"></script>
 </body>
 
