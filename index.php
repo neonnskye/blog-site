@@ -34,12 +34,12 @@
             </form>
         </div>
     </header>
-    <main class="px-8">
+    <main>
         <div class="relative">
-            <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 w-64 p-4">
+            <form id="blog-form" action="#" style="" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-8 left-1/2 -translate-x-1/2 w-1/3 max-w-3xl p-4 my-8 z-10">
                 <input type="text" name="title" placeholder="title" class="input-field" required>
-                <input type="text" name="banner-url" placeholder="banner image" class="input-field" required>
-                <textarea name="content" placeholder="write about anything..." class="input-field" rows="6" required></textarea>
+                <input type="text" name="banner-url" placeholder="image link" class="input-field" required>
+                <textarea name="content" placeholder="write about anything..." class="input-field" rows="12" required></textarea>
                 <button id="btn-post" type="button" class="btn-primary">post</button>
             </form>
         </div>
