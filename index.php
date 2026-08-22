@@ -40,7 +40,7 @@
             <h2 class="font-playfair text-2xl font-bold mb-2">create a post</h2>
             <input type="text" name="title" placeholder="add a title" class="input-field" required>
             <input type="text" name="image" placeholder="add an image (link)" class="input-field" required>
-            <textarea name="content" placeholder="write about anything..." class="input-field" rows="12" required></textarea>
+            <textarea name="content" placeholder="write about anything..." class="input-field no-scrollbar" rows="12" required></textarea>
             <button id="btn-post" type="button" class="btn-primary mt-2">submit post</button>
         </form>
 
@@ -49,9 +49,9 @@
                 <button id="post-view-update" type="button" class="btn-nav">update</button>
                 <button id="post-view-delete" type="button" class="btn-nav">delete</button>
             </div>
-            <img id="post-view-image" alt="post banner" class="w-full aspect-4/3 object-cover">
             <h2 id="post-view-title" class="font-playfair text-3xl font-bold leading-snug"></h2>
             <p id="post-view-subtitle" class="font-playfair italic font-semibold text-lg"></p>
+            <img id="post-view-image" alt="post banner" class="w-full aspect-4/3 object-cover">
             <div id="post-view-content" class="font-pt-sans text-deep-lilac text-base leading-relaxed whitespace-pre-wrap"></div>
         </article>
 
