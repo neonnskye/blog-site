@@ -37,11 +37,11 @@
     <main class="relative flex-1 flex items-center">
         <div id="overlay" style="display:none" class="fixed inset-0 bg-black/20 z-10"></div>
         <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/3 max-w-3xl p-6 z-20 bg-lavender-mist border border-thistle">
-            <h2 class="font-playfair text-2xl font-bold text-center mb-2">create a post</h2>
+            <h2 class="font-playfair text-2xl font-bold mb-2">create a post</h2>
             <input type="text" name="title" placeholder="add a title" class="input-field" required>
             <input type="text" name="image" placeholder="add an image (link)" class="input-field" required>
             <textarea name="content" placeholder="write about anything..." class="input-field" rows="12" required></textarea>
-            <button id="btn-post" type="button" class="btn-primary">submit post</button>
+            <button id="btn-post" type="button" class="btn-primary mt-2">submit post</button>
         </form>
 
         <article id="post-view" style="display:none" class="text-deep-lilac text-md flex flex-col gap-4 fixed top-8 left-1/2 -translate-x-1/2 w-2/3 max-w-4xl p-10 z-20 bg-lavender-mist border border-thistle">
