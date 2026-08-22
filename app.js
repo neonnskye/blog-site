@@ -28,6 +28,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!authForm || authForm.style.display === 'none') return;
         if (authForm.contains(e.target)) return;
         if (e.target === navSignup || e.target === navLogin) return;
+        const inputs = authForm.querySelectorAll('input');
+        let hasValue = false;
+        inputs.forEach(function (input) {
+            if (input.value.trim() !== '') hasValue = true;
+        });
+        if (hasValue) return;
         authForm.style.display = 'none';
     });
 
