@@ -310,6 +310,8 @@ const postViewImage = document.getElementById("post-view-image");
 const postViewTitle = document.getElementById("post-view-title");
 const postViewSubtitle = document.getElementById("post-view-subtitle");
 const postViewContent = document.getElementById("post-view-content");
+const postViewDeleteBtn = document.getElementById("post-view-delete");
+let currentPost = null;
 let postViewOffset = 0;
 let postViewTargetOffset = 0;
 let postViewMaxOffset = 0;
@@ -317,6 +319,7 @@ let postViewAnimId = 0;
 
 function openPostView(post) {
   if (!postView) return;
+  currentPost = post;
   const navProfile = document.getElementById("nav-profile");
   const currentUserId = navProfile ? navProfile.dataset.userId : null;
   const isAuthor =
@@ -399,6 +402,28 @@ document.addEventListener("click", function (e) {
   if (e.target.closest("#posts article")) return;
   closePostView();
 });
+
+if (postViewDeleteBtn) {
+  postViewDeleteBtn.addEventListener("click", function () {
+    if (!currentPost) return;
+    fetch("delete_post.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ post_id: currentPost.id }),
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!data.success) {
+          alert(data.message);
+          return;
+        }
+        closePostView();
+        const navProfile = document.getElementById("nav-profile");
+        loadPosts(navProfile ? navProfile.dataset.userId : undefined);
+      })
+      .catch(() => alert("something went wrong. please try again."));
+  });
+}
 
 const postsContainer = document.querySelector("#posts > div");
 let postsOffset = 0;
