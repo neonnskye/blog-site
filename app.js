@@ -29,4 +29,34 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(() => alert('Something went wrong. Please try again.'));
     });
+
+    const loginBtn = document.getElementById('btn-login');
+    if (!loginBtn) return;
+
+    loginBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const form = loginBtn.closest('form');
+        const username = form.querySelector('input[name="username"]').value.trim();
+        const password = form.querySelector('input[name="password"]').value;
+
+        if (!username || !password) {
+            alert('Please enter username and password.');
+            return;
+        }
+
+        fetch('login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ username, password })
+        })
+            .then(r => r.json())
+            .then(data => {
+                alert(data.message);
+                if (data.success) {
+                    form.reset();
+                }
+            })
+            .catch(() => alert('Something went wrong. Please try again.'));
+    });
 });
