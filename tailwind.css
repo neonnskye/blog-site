@@ -10,3 +10,14 @@
   --color-lavender-mist: #efeaef;
   --color-lavender-veil: #eddcee;
 }
+
+@utility btn-primary {
+  background-color: var(--color-lavender-veil);
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  align-self: flex-end;
+
+  &:hover {
+    background-color: var(--color-thistle);
+  }
+}

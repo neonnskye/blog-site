@@ -9,8 +9,6 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --spacing: 0.25rem;
-    --text-lg: 1.125rem;
-    --text-lg--line-height: calc(1.75 / 1.125);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
     --font-weight-bold: 700;
@@ -182,17 +180,35 @@
   .border-collapse {
     border-collapse: collapse;
   }
+  .btn-primary {
+    background-color: var(--color-lavender-veil);
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    align-self: flex-end;
+    &:hover {
+      background-color: var(--color-thistle);
+    }
+  }
   .cursor-pointer {
     cursor: pointer;
   }
   .resize {
     resize: both;
   }
+  .flex-col {
+    flex-direction: column;
+  }
   .justify-between {
     justify-content: space-between;
   }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
+  }
+  .self-end {
+    align-self: flex-end;
   }
   .border {
     border-style: var(--tw-border-style);
@@ -201,11 +217,17 @@
   .bg-lavender-mist {
     background-color: var(--color-lavender-mist);
   }
-  .bg-thistle {
-    background-color: var(--color-thistle);
+  .bg-lavender-veil {
+    background-color: var(--color-lavender-veil);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
   }
   .px-8 {
     padding-inline: calc(var(--spacing) * 8);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
   }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
@@ -219,10 +241,6 @@
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
-  }
-  .text-lg {
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
   }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
@@ -238,6 +256,11 @@
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
   }
+  @media (hover: hover) {
+    .hover\:bg-thistle:hover {
+      background-color: var(--color-thistle);
+    }
+  }
   .\[\&\>button\]\:cursor-pointer > button {
     cursor: pointer;
   }
@@ -247,17 +270,20 @@
   .\[\&\>button\]\:py-1 > button {
     padding-block: var(--spacing);
   }
-  .\[\&\>button\]\:text-lg > button {
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
-  }
-  .\[\&\>button\]\:text-deep-lilac > button {
-    color: var(--color-deep-lilac);
-  }
   @media (hover: hover) {
     .\[\&\>button\]\:hover\:bg-lavender-veil > button:hover {
       background-color: var(--color-lavender-veil);
     }
+  }
+  .\[\&\>input\]\:border > input {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .\[\&\>input\]\:border-thistle > input {
+    border-color: var(--color-thistle);
+  }
+  .\[\&\>input\]\:p-1 > input {
+    padding: var(--spacing);
   }
 }
 @import url("https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
