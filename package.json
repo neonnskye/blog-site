@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "browser-sync start --proxy http://localhost/blog-site --files \"**/*.php, **/*.css, **/*.js\""
+    "tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./style.css --watch",
+    "serve": "browser-sync start --proxy http://localhost/blog-site --files \"**/*.php, **/*.css, **/*.js\"",
+    "dev": "concurrently \"npm run tailwind\" \"npm run serve\""
   },
   "repository": {
     "type": "git",
@@ -20,6 +22,9 @@
   },
   "homepage": "https://github.com/neonnskye/blog-site#readme",
   "devDependencies": {
-    "browser-sync": "^3.0.4"
+    "@tailwindcss/cli": "^4.3.3",
+    "browser-sync": "^3.0.4",
+    "concurrently": "^10.0.5",
+    "tailwindcss": "^4.3.3"
   }
 }
