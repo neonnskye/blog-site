@@ -25,7 +25,7 @@
                     <button id="nav-logout" class="btn-nav">logout</button>
                 <?php endif; ?>
             </div>
-            <form id="auth-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-full right-0 w-64 p-4 z-10">
+            <form id="auth-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-full right-0 w-64 p-4 z-10 bg-lavender-mist">
                 <input type="email" name="email" placeholder="email" class="input-field" required>
                 <input type="text" name="username" placeholder="username" class="input-field" required>
                 <input type="password" name="password" placeholder="password" class="input-field" required>
@@ -35,7 +35,7 @@
         </div>
     </header>
     <main class="relative flex-1 flex items-center">
-        <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-8 left-1/2 -translate-x-1/2 w-1/3 max-w-3xl p-4 my-8 z-10">
+        <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-8 left-1/2 -translate-x-1/2 w-1/3 max-w-3xl p-4 my-8 z-10 bg-lavender-mist">
             <h2 class="font-playfair text-2xl font-bold text-center mb-2">create a post</h2>
             <input type="text" name="title" placeholder="add a title" class="input-field" required>
             <input type="text" name="image" placeholder="add an image (link)" class="input-field" required>
@@ -44,7 +44,7 @@
         </form>
 
         <section id="posts" class="w-full px-8">
-            <div class="flex gap-8 overflow-x-auto pb-4">
+            <div class="flex gap-8 overflow-x-auto pb-4 no-scrollbar">
             </div>
         </section>
     </main>

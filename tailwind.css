@@ -35,3 +35,10 @@
   border: 1px solid var(--color-thistle);
   padding: 0.25rem;
 }
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
