@@ -282,6 +282,9 @@
       background-color: var(--color-lavender-veil);
     }
   }
+  .cursor-pointer {
+    cursor: pointer;
+  }
   .resize {
     resize: both;
   }

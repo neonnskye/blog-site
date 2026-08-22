@@ -48,7 +48,7 @@
                 <article class="shrink-0 w-96 bg-lavender-veil overflow-hidden">
                     <img src="https://picsum.photos/640/480" alt="post banner" class="w-full aspect-4/3 object-cover">
                     <div class="p-6 flex flex-col gap-2 text-black">
-                        <h2 class="font-playfair text-2xl font-bold leading-snug">a quiet morning by the lake</h2>
+                        <h2 class="font-playfair text-2xl font-bold leading-snug">Lorem ipsum dolor sit amet</h2>
                         <p class="font-playfair italic text-base">@jane | Jan 22</p>
                         <p class="font-pt-sans text-sm leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat&hellip;</p>
                     </div>
