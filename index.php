@@ -44,7 +44,7 @@
             <button id="btn-post" type="button" class="btn-primary">submit post</button>
         </form>
 
-        <article id="post-view" style="display:none" class="text-deep-lilac text-md flex flex-col gap-4 fixed top-8 left-1/2 -translate-x-1/2 w-2/3 max-w-4xl p-10 z-20 bg-lavender-mist border border-thistle">
+        <article id="post-view" style="display:none" class="text-deep-lilac text-md flex flex-col gap-4 fixed top-8 left-1/2 -translate-x-1/2 w-2/3 max-w-4xl px-10 py-6 z-20 bg-lavender-mist border border-thistle">
             <div id="post-view-actions" style="display:none" class="flex gap-2 self-end">
                 <button id="post-view-update" type="button" class="btn-nav">update</button>
                 <button id="post-view-delete" type="button" class="btn-nav">delete</button>
