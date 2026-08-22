@@ -296,8 +296,48 @@ function createPostElement(post) {
   body.appendChild(preview);
 
   article.appendChild(body);
+
+  article.addEventListener("click", function (e) {
+    e.stopPropagation();
+    openPostView(post);
+  });
+
   return article;
 }
+
+const postView = document.getElementById("post-view");
+const postViewImage = document.getElementById("post-view-image");
+const postViewTitle = document.getElementById("post-view-title");
+const postViewSubtitle = document.getElementById("post-view-subtitle");
+const postViewContent = document.getElementById("post-view-content");
+
+function openPostView(post) {
+  if (!postView) return;
+  if (postViewImage) postViewImage.src = post.image;
+  if (postViewTitle) postViewTitle.textContent = post.title;
+  if (postViewSubtitle) {
+    postViewSubtitle.textContent =
+      "@" + post.username + " | " + formatDate(post.updated_at);
+  }
+  if (postViewContent) postViewContent.textContent = post.content;
+  postView.style.display = "flex";
+  const overlay = document.getElementById("overlay");
+  if (overlay) overlay.style.display = "block";
+}
+
+document.addEventListener("click", function (e) {
+  if (
+    !postView ||
+    postView.style.display === "none" ||
+    postView.style.display === ""
+  )
+    return;
+  if (postView.contains(e.target)) return;
+  if (e.target.closest("#posts article")) return;
+  postView.style.display = "none";
+  const overlay = document.getElementById("overlay");
+  if (overlay) overlay.style.display = "none";
+});
 
 function applyPreview(article) {
   const title = article.querySelector("h2");
