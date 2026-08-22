@@ -240,7 +240,7 @@ function escapeHtml(str) {
 
 function createPostElement(post) {
   const article = document.createElement("article");
-  article.className = "shrink-0 w-96 bg-lavender-veil overflow-hidden";
+  article.className = "shrink-0 w-96 bg-lavender-veil overflow-hidden cursor-pointer";
 
   const img = document.createElement("img");
   img.src = post.image;
@@ -257,7 +257,7 @@ function createPostElement(post) {
   body.appendChild(title);
 
   const subtitle = document.createElement("p");
-  subtitle.className = "font-playfair italic font-bold text-base";
+  subtitle.className = "font-playfair italic font-semibold text-base";
   subtitle.textContent =
     "@" + post.username + " | " + formatDate(post.updated_at);
   body.appendChild(subtitle);

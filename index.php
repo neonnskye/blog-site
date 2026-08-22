@@ -35,12 +35,12 @@
         </div>
     </header>
     <main class="relative flex-1 flex items-center">
-        <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-8 left-1/2 -translate-x-1/2 w-1/3 max-w-3xl p-4 my-8 z-10 bg-lavender-mist border border-thistle">
+        <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/3 max-w-3xl p-4 z-10 bg-lavender-mist border border-thistle">
             <h2 class="font-playfair text-2xl font-bold text-center mb-2">create a post</h2>
             <input type="text" name="title" placeholder="add a title" class="input-field" required>
             <input type="text" name="image" placeholder="add an image (link)" class="input-field" required>
             <textarea name="content" placeholder="write about anything..." class="input-field" rows="12" required></textarea>
-            <button id="btn-post" type="button" class="btn-primary">post</button>
+            <button id="btn-post" type="button" class="btn-primary">submit post</button>
         </form>
 
         <section id="posts" class="w-full px-8">
