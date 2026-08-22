@@ -14,21 +14,23 @@
         <div class="font-playfair text-2xl font-bold">
             <h1>yet another blog</h1>
         </div>
-        <div class="font-pt-sans flex gap-4 text-md [&>button]:px-2 [&>button]:py-1 [&>button]:hover:bg-lavender-veil [&>button]:cursor-pointer">
-            <button id="nav-create">create</button>
-            <button id="nav-login">login</button>
-            <button id="nav-signup">sign up</button>
-            <button id="nav-profile">profile</button>
-            <button id="nav-logout">logout</button>
+        <div class="relative">
+            <div class="font-pt-sans flex gap-4 text-md">
+                <button id="nav-create" class="btn-nav">create</button>
+                <button id="nav-login" class="btn-nav">login</button>
+                <button id="nav-signup" class="btn-nav">sign up</button>
+                <button id="nav-profile" class="btn-nav">profile</button>
+                <button id="nav-logout" class="btn-nav">logout</button>
+            </div>
+            <form action="#" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-full right-0 mt-2 w-64 p-4 z-10">
+                <input type="email" name="email" placeholder="email" class="input-field" required>
+                <input type="text" name="username" placeholder="username" class="input-field" required>
+                <input type="password" name="password" placeholder="password" class="input-field" required>
+                <button id="btn-signup" class="btn-primary">sign up</button>
+                <button id="btn-login" class="btn-primary">login</button>
+            </form>
         </div>
     </header>
-    <form action="#" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 [&>input]:border [&>input]:border-thistle [&>input]:p-1">
-        <input type="email" name="email" placeholder="email" required>
-        <input type="text" name="username" placeholder="username" required>
-        <input type="password" name="password" placeholder="password" required>
-        <button id="btn-signup" class="btn-primary">sign up</button>
-        <button id="btn-login" class="btn-primary">login</button>
-    </form>
 </body>
 
 </html>
