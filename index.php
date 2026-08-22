@@ -18,11 +18,11 @@
             <div class="font-pt-sans flex gap-4 text-md">
                 <button id="nav-create" class="btn-nav">create</button>
                 <?php if (!isset($_COOKIE['user_id'])): ?>
-                <button id="nav-login" class="btn-nav">login</button>
-                <button id="nav-signup" class="btn-nav">sign up</button>
+                    <button id="nav-login" class="btn-nav">login</button>
+                    <button id="nav-signup" class="btn-nav">sign up</button>
                 <?php else: ?>
-                <button id="nav-profile" class="btn-nav"><?= htmlspecialchars($_COOKIE['username']) ?></button>
-                <button id="nav-logout" class="btn-nav">logout</button>
+                    <button id="nav-profile" class="btn-nav"><?= htmlspecialchars($_COOKIE['username']) ?></button>
+                    <button id="nav-logout" class="btn-nav">logout</button>
                 <?php endif; ?>
             </div>
             <form id="auth-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-full right-0 w-64 p-4 z-10">
