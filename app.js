@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const password = form.querySelector('input[name="password"]').value;
 
         if (!email || !username || !password) {
-            alert('Please fill in all fields.');
+            alert('please fill in all fields.');
             return;
         }
 
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 form.reset();
                 location.reload();
             })
-            .catch(() => alert('Something went wrong. Please try again.'));
+            .catch(() => alert('something went wrong. please try again.'));
     });
 
     const loginBtn = document.getElementById('btn-login');
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const password = form.querySelector('input[name="password"]').value;
 
         if (!username || !password) {
-            alert('Please enter username and password.');
+            alert('please enter username and password.');
             return;
         }
 
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 form.reset();
                 location.reload();
             })
-            .catch(() => alert('Something went wrong. Please try again.'));
+            .catch(() => alert('something went wrong. please try again.'));
     });
 
     const blogForm = document.getElementById('blog-form');
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
         navCreate.addEventListener('click', function () {
             const isLoggedIn = !!document.getElementById('nav-logout');
             if (!isLoggedIn) {
-                alert('Please log in or sign up to create posts.');
+                alert('please log in or sign up to create posts.');
                 return;
             }
             if (blogForm) blogForm.style.display = 'flex';
@@ -141,6 +141,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 location.reload();
             })
-            .catch(() => alert('Something went wrong. Please try again.'));
+            .catch(() => alert('something went wrong. please try again.'));
     });
 });
