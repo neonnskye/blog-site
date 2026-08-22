@@ -249,7 +249,7 @@ function createPostElement(post) {
   article.appendChild(img);
 
   const body = document.createElement("div");
-  body.className = "pt-2 pb-6 px-6 flex flex-col gap-2 text-black";
+  body.className = "p-6 flex flex-col gap-2 text-black";
 
   const title = document.createElement("h2");
   title.className = "font-playfair text-2xl font-bold leading-snug";
@@ -257,7 +257,7 @@ function createPostElement(post) {
   body.appendChild(title);
 
   const subtitle = document.createElement("p");
-  subtitle.className = "font-playfair italic text-base";
+  subtitle.className = "font-playfair italic font-bold text-base";
   subtitle.textContent =
     "@" + post.username + " | " + formatDate(post.updated_at);
   body.appendChild(subtitle);
