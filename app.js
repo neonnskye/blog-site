@@ -123,6 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const blogForm = document.getElementById("blog-form");
+  const blogFormHeading = document.getElementById("blog-form-heading");
   const overlay = document.getElementById("overlay");
   const navCreate = document.getElementById("nav-create");
   if (navCreate) {
@@ -132,6 +133,11 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("please log in or sign up to create posts.");
         return;
       }
+      blogFormMode = "create";
+      editingPostId = null;
+      if (blogForm) blogForm.reset();
+      if (blogFormHeading) blogFormHeading.textContent = "create a post";
+      if (postBtn) postBtn.textContent = "submit post";
       if (blogForm) blogForm.style.display = "flex";
       if (overlay) overlay.style.display = "block";
     });
@@ -192,10 +198,17 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      fetch("create_post.php", {
+      const endpoint =
+        blogFormMode === "update" ? "update_post.php" : "create_post.php";
+      const params = new URLSearchParams({ title, image: imageUrl, content });
+      if (blogFormMode === "update" && editingPostId != null) {
+        params.append("post_id", editingPostId);
+      }
+
+      fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ title, image: imageUrl, content }),
+        body: params,
       })
         .then((r) => r.json())
         .then((data) => {
@@ -206,7 +219,12 @@ document.addEventListener("DOMContentLoaded", function () {
           form.reset();
           if (blogForm) blogForm.style.display = "none";
           if (overlay) overlay.style.display = "none";
-          loadPosts();
+          if (blogFormMode === "update") {
+            const profile = document.getElementById("nav-profile");
+            loadPosts(profile ? profile.dataset.userId : undefined);
+          } else {
+            loadPosts();
+          }
         })
         .catch(() => alert("something went wrong. please try again."));
     });
@@ -311,7 +329,10 @@ const postViewTitle = document.getElementById("post-view-title");
 const postViewSubtitle = document.getElementById("post-view-subtitle");
 const postViewContent = document.getElementById("post-view-content");
 const postViewDeleteBtn = document.getElementById("post-view-delete");
+const postViewUpdateBtn = document.getElementById("post-view-update");
 let currentPost = null;
+let blogFormMode = "create";
+let editingPostId = null;
 let postViewOffset = 0;
 let postViewTargetOffset = 0;
 let postViewMaxOffset = 0;
@@ -422,6 +443,28 @@ if (postViewDeleteBtn) {
         loadPosts(navProfile ? navProfile.dataset.userId : undefined);
       })
       .catch(() => alert("something went wrong. please try again."));
+  });
+}
+
+if (postViewUpdateBtn) {
+  postViewUpdateBtn.addEventListener("click", function () {
+    if (!currentPost) return;
+    const form = document.getElementById("blog-form");
+    if (!form) return;
+    blogFormMode = "update";
+    editingPostId = currentPost.id;
+    closePostView();
+    form.querySelector('input[name="title"]').value = currentPost.title;
+    form.querySelector('input[name="image"]').value = currentPost.image;
+    form.querySelector('textarea[name="content"]').value =
+      currentPost.content;
+    const heading = document.getElementById("blog-form-heading");
+    if (heading) heading.textContent = "update a post";
+    const btn = document.getElementById("btn-post");
+    if (btn) btn.textContent = "update post";
+    form.style.display = "flex";
+    const overlay = document.getElementById("overlay");
+    if (overlay) overlay.style.display = "block";
   });
 }
 

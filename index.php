@@ -37,7 +37,7 @@
     <main class="relative flex-1 flex items-center">
         <div id="overlay" style="display:none" class="fixed inset-0 bg-black/20 z-10"></div>
         <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/3 max-w-3xl p-6 z-20 bg-lavender-mist border border-thistle">
-            <h2 class="font-playfair text-2xl font-bold mb-2">create a post</h2>
+            <h2 id="blog-form-heading" class="font-playfair text-2xl font-bold mb-2">create a post</h2>
             <input type="text" name="title" placeholder="add a title" class="input-field" required>
             <input type="text" name="image" placeholder="add an image (link)" class="input-field" required>
             <textarea name="content" placeholder="write about anything..." class="input-field no-scrollbar" rows="12" required></textarea>
