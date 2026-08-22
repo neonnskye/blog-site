@@ -44,10 +44,10 @@
             <button id="btn-post" type="button" class="btn-primary">submit post</button>
         </form>
 
-        <article id="post-view" style="display:none" class="text-deep-lilac text-md flex flex-col gap-4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 max-w-4xl p-6 z-20 bg-lavender-mist border border-thistle">
+        <article id="post-view" style="display:none" class="text-deep-lilac text-md flex flex-col gap-4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 max-w-4xl p-10 z-20 bg-lavender-mist border border-thistle">
             <img id="post-view-image" alt="post banner" class="w-full aspect-4/3 object-cover">
-            <h2 id="post-view-title" class="font-playfair text-2xl font-bold leading-snug"></h2>
-            <p id="post-view-subtitle" class="font-playfair italic font-semibold text-base"></p>
+            <h2 id="post-view-title" class="font-playfair text-3xl font-bold leading-snug"></h2>
+            <p id="post-view-subtitle" class="font-playfair italic font-semibold text-lg"></p>
             <div id="post-view-content" class="font-pt-sans text-deep-lilac text-base leading-relaxed max-h-[60vh] overflow-y-auto whitespace-pre-wrap"></div>
         </article>
 
