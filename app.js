@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 alert(data.message);
                 if (data.success) {
                     form.reset();
-                    document.getElementById('nav-profile').textContent = username;
+                    location.reload();
                 }
             })
             .catch(() => alert('Something went wrong. Please try again.'));
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(data => {
                 alert(data.message);
                 if (data.success) {
-                    document.getElementById('nav-profile').textContent = 'profile';
+                    location.reload();
                 }
             })
             .catch(() => alert('Something went wrong. Please try again.'));
