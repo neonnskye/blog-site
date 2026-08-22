@@ -225,7 +225,14 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-const PREVIEW_LENGTH = 240;
+const PREVIEW_LENGTH_SINGLE = 300;
+const PREVIEW_LENGTH_DOUBLE = 240;
+
+function previewText(content, length) {
+  return content.length > length
+    ? content.slice(0, length).trim() + "\u2026"
+    : content;
+}
 
 function formatDate(dateStr) {
   const d = new Date(dateStr);
@@ -240,7 +247,8 @@ function escapeHtml(str) {
 
 function createPostElement(post) {
   const article = document.createElement("article");
-  article.className = "shrink-0 w-96 bg-lavender-veil overflow-hidden cursor-pointer";
+  article.className =
+    "shrink-0 w-96 bg-lavender-veil overflow-hidden cursor-pointer";
 
   const img = document.createElement("img");
   img.src = post.image;
@@ -264,15 +272,24 @@ function createPostElement(post) {
 
   const preview = document.createElement("p");
   preview.className = "font-pt-sans text-sm leading-relaxed";
-  const text =
-    post.content.length > PREVIEW_LENGTH
-      ? post.content.slice(0, PREVIEW_LENGTH).trim() + "\u2026"
-      : post.content;
-  preview.textContent = text;
+  preview.dataset.content = post.content;
   body.appendChild(preview);
 
   article.appendChild(body);
   return article;
+}
+
+function applyPreview(article) {
+  const title = article.querySelector("h2");
+  const preview = article.querySelector("p.font-pt-sans");
+  if (!title || !preview) return;
+  const content = preview.dataset.content ?? "";
+  const singleLineHeight = parseFloat(getComputedStyle(title).lineHeight);
+  const isSingleLine = title.clientHeight <= Math.ceil(singleLineHeight * 1.5);
+  preview.textContent = previewText(
+    content,
+    isSingleLine ? PREVIEW_LENGTH_SINGLE : PREVIEW_LENGTH_DOUBLE,
+  );
 }
 
 function loadPosts(authorId) {
@@ -292,7 +309,9 @@ function loadPosts(authorId) {
         return;
       }
       data.posts.forEach(function (post) {
-        container.appendChild(createPostElement(post));
+        const article = createPostElement(post);
+        container.appendChild(article);
+        applyPreview(article);
       });
     })
     .catch(() => alert("something went wrong. please try again."));
