@@ -24,6 +24,18 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    if (authForm) {
+        authForm.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            if (loginFormBtn && loginFormBtn.style.display !== 'none') {
+                loginFormBtn.click();
+            } else if (signupFormBtn && signupFormBtn.style.display !== 'none') {
+                signupFormBtn.click();
+            }
+        });
+    }
+
     document.addEventListener('click', function (e) {
         if (!authForm || authForm.style.display === 'none') return;
         if (authForm.contains(e.target)) return;
