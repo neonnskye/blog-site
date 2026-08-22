@@ -338,7 +338,7 @@ function openPostView(post) {
 function computePostViewMaxOffset() {
   if (!postView || postView.style.display === "none") return;
   const rect = postView.getBoundingClientRect();
-  postViewMaxOffset = Math.max(0, rect.height - window.innerHeight + 16);
+  postViewMaxOffset = Math.max(0, rect.height + 2 * rect.top - window.innerHeight);
 }
 
 function animatePostView() {
