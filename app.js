@@ -38,69 +38,71 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     const signupBtn = document.getElementById('btn-signup');
-    if (!signupBtn) return;
 
-    signupBtn.addEventListener('click', function (e) {
-        e.preventDefault();
+    if (signupBtn) {
+        signupBtn.addEventListener('click', function (e) {
+            e.preventDefault();
 
-        const form = signupBtn.closest('form');
-        const email = form.querySelector('input[name="email"]').value.trim();
-        const username = form.querySelector('input[name="username"]').value.trim();
-        const password = form.querySelector('input[name="password"]').value;
+            const form = signupBtn.closest('form');
+            const email = form.querySelector('input[name="email"]').value.trim();
+            const username = form.querySelector('input[name="username"]').value.trim();
+            const password = form.querySelector('input[name="password"]').value;
 
-        if (!email || !username || !password) {
-            alert('please fill in all fields.');
-            return;
-        }
+            if (!email || !username || !password) {
+                alert('please fill in all fields.');
+                return;
+            }
 
-        fetch('signup.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({ email, username, password })
-        })
-            .then(r => r.json())
-            .then(data => {
-                if (!data.success) {
-                    alert(data.message);
-                    return;
-                }
-                form.reset();
-                location.reload();
+            fetch('signup.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ email, username, password })
             })
-            .catch(() => alert('something went wrong. please try again.'));
-    });
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.success) {
+                        alert(data.message);
+                        return;
+                    }
+                    form.reset();
+                    location.reload();
+                })
+                .catch(() => alert('something went wrong. please try again.'));
+        });
+    }
 
     const loginBtn = document.getElementById('btn-login');
-    if (!loginBtn) return;
 
-    loginBtn.addEventListener('click', function (e) {
-        e.preventDefault();
+    if (loginBtn) {
+        loginBtn.addEventListener('click', function (e) {
+            e.preventDefault();
 
-        const form = loginBtn.closest('form');
-        const username = form.querySelector('input[name="username"]').value.trim();
-        const password = form.querySelector('input[name="password"]').value;
+            const form = loginBtn.closest('form');
+            const username = form.querySelector('input[name="username"]').value.trim();
+            const password = form.querySelector('input[name="password"]').value;
 
-        if (!username || !password) {
-            alert('please enter username and password.');
-            return;
-        }
+            if (!username || !password) {
+                alert('please enter username and password.');
+                return;
+            }
 
-        fetch('login.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({ username, password })
-        })
-            .then(r => r.json())
-            .then(data => {
-                if (!data.success) {
-                    alert(data.message);
-                    return;
-                }
-                form.reset();
-                location.reload();
+            fetch('login.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ username, password })
             })
-            .catch(() => alert('something went wrong. please try again.'));
-    });
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.success) {
+                        alert(data.message);
+                        return;
+                    }
+                    form.reset();
+                    location.reload();
+                })
+                .catch(() => alert('something went wrong. please try again.'));
+        });
+    }
 
     const blogForm = document.getElementById('blog-form');
     const navCreate = document.getElementById('nav-create');
@@ -127,6 +129,57 @@ document.addEventListener('DOMContentLoaded', function () {
         if (hasValue) return;
         blogForm.style.display = 'none';
     });
+
+    const postBtn = document.getElementById('btn-post');
+    if (postBtn) {
+        postBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const form = postBtn.closest('form');
+            const title = form.querySelector('input[name="title"]').value.trim();
+            const imageUrl = form.querySelector('input[name="image"]').value.trim();
+            const content = form.querySelector('textarea[name="content"]').value;
+
+            const errors = [];
+            if (!title) {
+                errors.push('title is required.');
+            } else if (title.length > 255) {
+                errors.push('title must be no longer than 255 characters.');
+            }
+            if (!imageUrl) {
+                errors.push('image url is required.');
+            } else {
+                try { new URL(imageUrl); } catch (_) { errors.push('image url is not valid.'); }
+            }
+            if (content.trim() === '') {
+                errors.push('content is required.');
+            } else if (content.length > 2048) {
+                errors.push('content must not exceed 2048 characters.');
+            }
+
+            if (errors.length) {
+                alert(errors.join(' '));
+                return;
+            }
+
+            fetch('create_post.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ title, image: imageUrl, content })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.success) {
+                        alert(data.message);
+                        return;
+                    }
+                    form.reset();
+                    if (blogForm) blogForm.style.display = 'none';
+                    location.reload();
+                })
+                .catch(() => alert('something went wrong. please try again.'));
+        });
+    }
 
     const logoutBtn = document.getElementById('nav-logout');
     if (!logoutBtn) return;
