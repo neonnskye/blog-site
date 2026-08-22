@@ -277,7 +277,7 @@ function createPostElement(post) {
   article.appendChild(img);
 
   const body = document.createElement("div");
-  body.className = "p-6 flex flex-col gap-2 text-black";
+  body.className = "p-6 flex flex-col gap-2 text-deep-lilac";
 
   const title = document.createElement("h2");
   title.className = "font-playfair text-2xl font-bold leading-snug";
