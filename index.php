@@ -11,11 +11,11 @@
 
 <body>
 </body>
-<header class="flex">
-    <div>
+<header class="flex justify-between text-deep-lilac">
+    <div class="font-playfair text-2xl font-bold">
         <h1>yet another blog</h1>
     </div>
-    <div>
+    <div class="font-pt-sans">
         <a id="nav-create" href="#">create</a>
         <a id="nav-login" href="#">login</a>
         <a id="nav-signup" href="#">sign up</a>
