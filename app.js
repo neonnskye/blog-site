@@ -55,6 +55,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 alert(data.message);
                 if (data.success) {
                     form.reset();
+                    document.getElementById('nav-profile').textContent = username;
+                }
+            })
+            .catch(() => alert('Something went wrong. Please try again.'));
+    });
+
+    const logoutBtn = document.getElementById('nav-logout');
+    if (!logoutBtn) return;
+
+    logoutBtn.addEventListener('click', function () {
+        fetch('logout.php', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => {
+                alert(data.message);
+                if (data.success) {
+                    document.getElementById('nav-profile').textContent = 'profile';
                 }
             })
             .catch(() => alert('Something went wrong. Please try again.'));

@@ -19,7 +19,7 @@
                 <button id="nav-create" class="btn-nav">create</button>
                 <button id="nav-login" class="btn-nav">login</button>
                 <button id="nav-signup" class="btn-nav">sign up</button>
-                <button id="nav-profile" class="btn-nav">profile</button>
+                <button id="nav-profile" class="btn-nav"><?= isset($_COOKIE['username']) ? htmlspecialchars($_COOKIE['username']) : 'profile' ?></button>
                 <button id="nav-logout" class="btn-nav">logout</button>
             </div>
             <form action="#" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-full right-0 w-64 p-4 z-10">
