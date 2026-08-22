@@ -322,6 +322,12 @@
   .bg-lavender-mist {
     background-color: var(--color-lavender-mist);
   }
+  .bg-lavender-veil {
+    background-color: var(--color-lavender-veil);
+  }
+  .bg-thistle {
+    background-color: var(--color-thistle);
+  }
   .bg-white {
     background-color: var(--color-white);
   }

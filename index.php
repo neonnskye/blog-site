@@ -34,20 +34,18 @@
             </form>
         </div>
     </header>
-    <main class="flex-1 flex items-center">
-        <div class="relative w-full">
-            <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-8 left-1/2 -translate-x-1/2 w-1/3 max-w-3xl p-4 my-8 z-10">
-                <h2 class="font-playfair text-2xl font-bold text-center mb-2">create a post</h2>
-                <input type="text" name="title" placeholder="add a title" class="input-field" required>
-                <input type="text" name="image" placeholder="add an image (link)" class="input-field" required>
-                <textarea name="content" placeholder="write about anything..." class="input-field" rows="12" required></textarea>
-                <button id="btn-post" type="button" class="btn-primary">post</button>
-            </form>
-        </div>
+    <main class="relative flex-1 flex items-center">
+        <form id="blog-form" action="#" style="display:none" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-8 left-1/2 -translate-x-1/2 w-1/3 max-w-3xl p-4 my-8 z-10">
+            <h2 class="font-playfair text-2xl font-bold text-center mb-2">create a post</h2>
+            <input type="text" name="title" placeholder="add a title" class="input-field" required>
+            <input type="text" name="image" placeholder="add an image (link)" class="input-field" required>
+            <textarea name="content" placeholder="write about anything..." class="input-field" rows="12" required></textarea>
+            <button id="btn-post" type="button" class="btn-primary">post</button>
+        </form>
 
         <section id="posts" class="w-full px-8">
             <div class="flex gap-8 overflow-x-auto pb-4">
-                <article class="shrink-0 w-96 bg-white overflow-hidden">
+                <article class="shrink-0 w-96 bg-lavender-veil overflow-hidden">
                     <img src="https://picsum.photos/640/480" alt="post banner" class="w-full aspect-4/3 object-cover">
                     <div class="p-6 flex flex-col gap-2 text-black">
                         <h2 class="font-playfair text-2xl font-bold leading-snug">a quiet morning by the lake</h2>
