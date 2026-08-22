@@ -102,6 +102,32 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(() => alert('Something went wrong. Please try again.'));
     });
 
+    const blogForm = document.getElementById('blog-form');
+    const navCreate = document.getElementById('nav-create');
+    if (navCreate) {
+        navCreate.addEventListener('click', function () {
+            const isLoggedIn = !!document.getElementById('nav-logout');
+            if (!isLoggedIn) {
+                alert('Please log in or sign up to create posts.');
+                return;
+            }
+            if (blogForm) blogForm.style.display = 'flex';
+        });
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!blogForm || blogForm.style.display === 'none' || blogForm.style.display === '') return;
+        if (blogForm.contains(e.target)) return;
+        if (e.target === navCreate) return;
+        const inputs = blogForm.querySelectorAll('input, textarea');
+        let hasValue = false;
+        inputs.forEach(function (input) {
+            if (input.value.trim() !== '') hasValue = true;
+        });
+        if (hasValue) return;
+        blogForm.style.display = 'none';
+    });
+
     const logoutBtn = document.getElementById('nav-logout');
     if (!logoutBtn) return;
 
