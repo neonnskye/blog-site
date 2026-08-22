@@ -394,6 +394,51 @@ document.addEventListener("click", function (e) {
   closePostView();
 });
 
+const postsContainer = document.querySelector("#posts > div");
+let postsOffset = 0;
+let postsTargetOffset = 0;
+let postsMaxOffset = 0;
+let postsAnimId = 0;
+
+function computePostsMaxOffset() {
+  if (!postsContainer) return;
+  postsMaxOffset = Math.max(
+    0,
+    postsContainer.scrollWidth - postsContainer.clientWidth,
+  );
+}
+
+function animatePosts() {
+  if (!postsContainer) return;
+  const diff = postsTargetOffset - postsOffset;
+  if (Math.abs(diff) < 0.5) {
+    postsOffset = postsTargetOffset;
+    postsContainer.style.translate = -postsOffset + "px 0";
+    postsAnimId = 0;
+    return;
+  }
+  postsOffset += diff * 0.18;
+  postsContainer.style.translate = -postsOffset + "px 0";
+  postsAnimId = requestAnimationFrame(animatePosts);
+}
+
+postsContainer?.addEventListener("wheel", function (e) {
+  if (!postsContainer) return;
+  if (postView && postView.style.display === "flex") return;
+  if (postsMaxOffset <= 0) return;
+  e.preventDefault();
+  const delta =
+    Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  postsTargetOffset += delta;
+  postsTargetOffset = Math.max(
+    0,
+    Math.min(postsTargetOffset, postsMaxOffset),
+  );
+  if (!postsAnimId) postsAnimId = requestAnimationFrame(animatePosts);
+}, { passive: false });
+
+window.addEventListener("resize", computePostsMaxOffset);
+
 function applyPreview(article) {
   const title = article.querySelector("h2");
   const preview = article.querySelector("p.font-pt-sans");
@@ -428,6 +473,12 @@ function loadPosts(authorId) {
         container.appendChild(article);
         applyPreview(article);
       });
+      cancelAnimationFrame(postsAnimId);
+      postsAnimId = 0;
+      postsOffset = 0;
+      postsTargetOffset = 0;
+      container.style.translate = "0 0";
+      computePostsMaxOffset();
     })
     .catch(() => alert("something went wrong. please try again."));
 }

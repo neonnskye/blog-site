@@ -51,8 +51,8 @@
             <div id="post-view-content" class="font-pt-sans text-deep-lilac text-base leading-relaxed whitespace-pre-wrap"></div>
         </article>
 
-        <section id="posts" class="w-full px-8">
-            <div class="flex gap-8 overflow-x-auto pb-4 no-scrollbar">
+        <section id="posts" class="w-full px-8 overflow-hidden">
+            <div class="flex gap-8 pb-4 no-scrollbar">
             </div>
         </section>
     </main>
