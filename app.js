@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+    loadPosts();
+
     const authForm = document.getElementById('auth-form');
     const emailInput = authForm?.querySelector('input[name="email"]');
     const signupFormBtn = document.getElementById('btn-signup');
@@ -187,7 +189,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                     form.reset();
                     if (blogForm) blogForm.style.display = 'none';
-                    location.reload();
+                    loadPosts();
                 })
                 .catch(() => alert('something went wrong. please try again.'));
         });
@@ -209,3 +211,72 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(() => alert('something went wrong. please try again.'));
     });
 });
+
+const PREVIEW_LENGTH = 160;
+
+function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str ?? '';
+    return div.innerHTML;
+}
+
+function createPostElement(post) {
+    const article = document.createElement('article');
+    article.className = 'shrink-0 w-96 bg-lavender-veil overflow-hidden';
+
+    const img = document.createElement('img');
+    img.src = post.image;
+    img.alt = 'post banner';
+    img.className = 'w-full aspect-4/3 object-cover';
+    article.appendChild(img);
+
+    const body = document.createElement('div');
+    body.className = 'p-6 flex flex-col gap-2 text-black';
+
+    const title = document.createElement('h2');
+    title.className = 'font-playfair text-2xl font-bold leading-snug';
+    title.textContent = post.title;
+    body.appendChild(title);
+
+    const subtitle = document.createElement('p');
+    subtitle.className = 'font-playfair italic text-base';
+    subtitle.textContent = '@' + post.username + ' | ' + formatDate(post.updated_at);
+    body.appendChild(subtitle);
+
+    const preview = document.createElement('p');
+    preview.className = 'font-pt-sans text-sm leading-relaxed';
+    const text = post.content.length > PREVIEW_LENGTH
+        ? post.content.slice(0, PREVIEW_LENGTH).trim() + '\u2026'
+        : post.content;
+    preview.textContent = text;
+    body.appendChild(preview);
+
+    article.appendChild(body);
+    return article;
+}
+
+function loadPosts(authorId) {
+    const container = document.querySelector('#posts > div');
+    if (!container) return;
+
+    const url = 'posts.php' + (authorId ? '?author_id=' + encodeURIComponent(authorId) : '');
+
+    fetch(url)
+        .then(r => r.json())
+        .then(data => {
+            container.innerHTML = '';
+            if (!data.success) {
+                alert(data.message);
+                return;
+            }
+            data.posts.forEach(function (post) {
+                container.appendChild(createPostElement(post));
+            });
+        })
+        .catch(() => alert('something went wrong. please try again.'));
+}
