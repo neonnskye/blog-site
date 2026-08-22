@@ -208,6 +208,15 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  const navProfile = document.getElementById("nav-profile");
+  if (navProfile) {
+    navProfile.addEventListener("click", function () {
+      const userId = navProfile.dataset.userId;
+      if (!userId) return;
+      loadPosts(userId);
+    });
+  }
+
   const logoutBtn = document.getElementById("nav-logout");
   if (!logoutBtn) return;
 

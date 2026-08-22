@@ -21,7 +21,7 @@
                     <button id="nav-login" class="btn-nav">login</button>
                     <button id="nav-signup" class="btn-nav">sign up</button>
                 <?php else: ?>
-                    <button id="nav-profile" class="btn-nav"><?= htmlspecialchars($_COOKIE['username']) ?></button>
+                    <button id="nav-profile" class="btn-nav" data-user-id="<?= htmlspecialchars($_COOKIE['user_id']) ?>"><?= htmlspecialchars($_COOKIE['username']) ?></button>
                     <button id="nav-logout" class="btn-nav">logout</button>
                 <?php endif; ?>
             </div>
