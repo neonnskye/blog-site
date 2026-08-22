@@ -123,6 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const blogForm = document.getElementById("blog-form");
+  const overlay = document.getElementById("overlay");
   const navCreate = document.getElementById("nav-create");
   if (navCreate) {
     navCreate.addEventListener("click", function () {
@@ -132,6 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       if (blogForm) blogForm.style.display = "flex";
+      if (overlay) overlay.style.display = "block";
     });
   }
 
@@ -151,6 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     if (hasValue) return;
     blogForm.style.display = "none";
+    if (overlay) overlay.style.display = "none";
   });
 
   const postBtn = document.getElementById("btn-post");
@@ -202,6 +205,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
           form.reset();
           if (blogForm) blogForm.style.display = "none";
+          if (overlay) overlay.style.display = "none";
           loadPosts();
         })
         .catch(() => alert("something went wrong. please try again."));
