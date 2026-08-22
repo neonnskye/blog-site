@@ -26,11 +26,12 @@
                 <input type="email" name="email" placeholder="email" class="input-field" required>
                 <input type="text" name="username" placeholder="username" class="input-field" required>
                 <input type="password" name="password" placeholder="password" class="input-field" required>
-                <button id="btn-signup" class="btn-primary">sign up</button>
-                <button id="btn-login" class="btn-primary">login</button>
+                <button id="btn-signup" type="button" class="btn-primary">sign up</button>
+                <button id="btn-login" type="button" class="btn-primary">login</button>
             </form>
         </div>
     </header>
+    <script src="app.js"></script>
 </body>
 
 </html>

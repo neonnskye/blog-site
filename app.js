@@ -1,0 +1,32 @@
+document.addEventListener('DOMContentLoaded', function () {
+    const signupBtn = document.getElementById('btn-signup');
+    if (!signupBtn) return;
+
+    signupBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const form = signupBtn.closest('form');
+        const email = form.querySelector('input[name="email"]').value.trim();
+        const username = form.querySelector('input[name="username"]').value.trim();
+        const password = form.querySelector('input[name="password"]').value;
+
+        if (!email || !username || !password) {
+            alert('Please fill in all fields.');
+            return;
+        }
+
+        fetch('signup.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ email, username, password })
+        })
+            .then(r => r.json())
+            .then(data => {
+                alert(data.message);
+                if (data.success) {
+                    form.reset();
+                }
+            })
+            .catch(() => alert('Something went wrong. Please try again.'));
+    });
+});
