@@ -310,6 +310,8 @@ const postViewImage = document.getElementById("post-view-image");
 const postViewTitle = document.getElementById("post-view-title");
 const postViewSubtitle = document.getElementById("post-view-subtitle");
 const postViewContent = document.getElementById("post-view-content");
+let postViewOffset = 0;
+let postViewMaxOffset = 0;
 
 function openPostView(post) {
   if (!postView) return;
@@ -320,9 +322,42 @@ function openPostView(post) {
       "@" + post.username + " | " + formatDate(post.updated_at);
   }
   if (postViewContent) postViewContent.textContent = post.content;
+  postViewOffset = 0;
+  postView.style.setProperty("--tw-translate-y", "0px");
   postView.style.display = "flex";
+  document.body.style.overflow = "hidden";
   const overlay = document.getElementById("overlay");
   if (overlay) overlay.style.display = "block";
+  requestAnimationFrame(computePostViewMaxOffset);
+}
+
+function computePostViewMaxOffset() {
+  if (!postView || postView.style.display === "none") return;
+  const rect = postView.getBoundingClientRect();
+  const bottom = rect.bottom;
+  const vh = window.innerHeight;
+  postViewMaxOffset = Math.max(0, bottom - vh + 16);
+}
+
+postView?.addEventListener("wheel", function (e) {
+  if (!postView || postView.style.display === "none") return;
+  if (postViewMaxOffset <= 0) return;
+  e.preventDefault();
+  postViewOffset += e.deltaY;
+  postViewOffset = Math.max(0, Math.min(postViewOffset, postViewMaxOffset));
+  postView.style.setProperty("--tw-translate-y", -postViewOffset + "px");
+}, { passive: false });
+
+window.addEventListener("resize", computePostViewMaxOffset);
+
+function closePostView() {
+  if (!postView) return;
+  postView.style.display = "none";
+  postView.style.setProperty("--tw-translate-y", "0px");
+  postViewOffset = 0;
+  document.body.style.overflow = "";
+  const overlay = document.getElementById("overlay");
+  if (overlay) overlay.style.display = "none";
 }
 
 document.addEventListener("click", function (e) {
@@ -334,9 +369,7 @@ document.addEventListener("click", function (e) {
     return;
   if (postView.contains(e.target)) return;
   if (e.target.closest("#posts article")) return;
-  postView.style.display = "none";
-  const overlay = document.getElementById("overlay");
-  if (overlay) overlay.style.display = "none";
+  closePostView();
 });
 
 function applyPreview(article) {
