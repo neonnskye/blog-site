@@ -22,10 +22,12 @@ document.addEventListener('DOMContentLoaded', function () {
         })
             .then(r => r.json())
             .then(data => {
-                alert(data.message);
-                if (data.success) {
-                    form.reset();
+                if (!data.success) {
+                    alert(data.message);
+                    return;
                 }
+                form.reset();
+                location.reload();
             })
             .catch(() => alert('Something went wrong. Please try again.'));
     });
@@ -52,11 +54,12 @@ document.addEventListener('DOMContentLoaded', function () {
         })
             .then(r => r.json())
             .then(data => {
-                alert(data.message);
-                if (data.success) {
-                    form.reset();
-                    location.reload();
+                if (!data.success) {
+                    alert(data.message);
+                    return;
                 }
+                form.reset();
+                location.reload();
             })
             .catch(() => alert('Something went wrong. Please try again.'));
     });
@@ -68,10 +71,11 @@ document.addEventListener('DOMContentLoaded', function () {
         fetch('logout.php', { method: 'POST' })
             .then(r => r.json())
             .then(data => {
-                alert(data.message);
-                if (data.success) {
-                    location.reload();
+                if (!data.success) {
+                    alert(data.message);
+                    return;
                 }
+                location.reload();
             })
             .catch(() => alert('Something went wrong. Please try again.'));
     });

@@ -53,10 +53,16 @@ $stmt = mysqli_prepare($conn, 'INSERT INTO users (username, email, password) VAL
 mysqli_stmt_bind_param($stmt, 'sss', $username, $email, $password);
 
 if (mysqli_stmt_execute($stmt)) {
+    $newId = mysqli_insert_id($conn);
+    mysqli_stmt_close($stmt);
+
+    setcookie('user_id', (string) $newId, time() + 86400, '/', '', false, true);
+    setcookie('username', $username, time() + 86400, '/', '', false, true);
+
     echo json_encode(['success' => true, 'message' => 'Account created successfully.']);
 } else {
+    mysqli_stmt_close($stmt);
     echo json_encode(['success' => false, 'message' => 'Failed to create account: ' . mysqli_error($conn)]);
 }
 
-mysqli_stmt_close($stmt);
 mysqli_close($conn);
