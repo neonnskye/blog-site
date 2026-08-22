@@ -22,7 +22,7 @@
                 <button id="nav-profile" class="btn-nav">profile</button>
                 <button id="nav-logout" class="btn-nav">logout</button>
             </div>
-            <form action="#" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-full right-0 mt-2 w-64 p-4 z-10">
+            <form action="#" class="font-pt-sans text-deep-lilac text-md flex flex-col gap-2 absolute top-full right-0 w-64 p-4 z-10">
                 <input type="email" name="email" placeholder="email" class="input-field" required>
                 <input type="text" name="username" placeholder="username" class="input-field" required>
                 <input type="password" name="password" placeholder="password" class="input-field" required>
