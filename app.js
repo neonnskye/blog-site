@@ -317,6 +317,12 @@ let postViewAnimId = 0;
 
 function openPostView(post) {
   if (!postView) return;
+  const navProfile = document.getElementById("nav-profile");
+  const currentUserId = navProfile ? navProfile.dataset.userId : null;
+  const isAuthor =
+    currentUserId !== null && String(post.author_id) === String(currentUserId);
+  const actions = document.getElementById("post-view-actions");
+  if (actions) actions.style.display = isAuthor ? "flex" : "none";
   if (postViewImage) postViewImage.src = post.image;
   if (postViewTitle) postViewTitle.textContent = post.title;
   if (postViewSubtitle) {
